@@ -246,6 +246,8 @@ def main() -> None:
         passthrough_probe_flag = Path(agent_dir, "passthrough-probe-enabled")
         reload_probe_source = """import { existsSync } from \"node:fs\";
 import type { ExtensionAPI } from \"@earendil-works/pi-coding-agent\";
+import utils.transport
+import utils.session
 const passthroughProbeFlag = __PASSTHROUGH_PROBE_FLAG__;
 export default function (pi: ExtensionAPI) {
   pi.registerCommand(\"reload-probe\", {
